@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
 @Component({
@@ -9,7 +9,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
         <h1>Number Flash</h1>
         <p class="status">
           @if (current() === 0) {
-            Press start to begin
+            Press start or hit space to begin
+          } @else if (paused()) {
+            Paused on number <strong>{{ current() }}</strong>
           } @else {
             Number <strong>{{ current() }}</strong> is up
           }
@@ -17,15 +19,15 @@ import { bootstrapApplication } from '@angular/platform-browser';
       </header>
 
       <button class="start-btn" (click)="toggle()">
-        {{ running() ? 'Stop' : 'Start' }}
+        {{ running() ? (paused() ? 'Resume' : 'Pause') : 'Start' }}
       </button>
 
       <div class="grid">
         @for (cell of cells; track cell.n) {
           <div
             class="box"
-            [class.green]="cell.n === activeGreen()"
-            [class.red]="cell.n === activeRed()"
+            [class.green]="cell.n === activeGreen() && !paused()"
+            [class.red]="redCells().has(cell.n)"
           >
             {{ cell.n }}
           </div>
@@ -119,9 +121,10 @@ import { bootstrapApplication } from '@angular/platform-browser';
 export class App implements OnInit, OnDestroy {
   readonly cells = Array.from({ length: 100 }, (_, i) => ({ n: i + 1 }));
   readonly activeGreen = signal(0);
-  readonly activeRed = signal(0);
+  readonly redCells = signal<ReadonlySet<number>>(new Set());
   readonly current = signal(0);
   readonly running = signal(false);
+  readonly paused = signal(false);
 
   private timer: ReturnType<typeof setInterval> | null = null;
 
@@ -129,27 +132,60 @@ export class App implements OnInit, OnDestroy {
     window.speechSynthesis?.getVoices();
   }
 
-  toggle() {
-    if (this.running()) {
-      this.stop();
-    } else {
-      this.running.set(true);
-      this.pickNext();
-      this.timer = setInterval(() => this.pickNext(), 5000);
+  @HostListener('window:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent) {
+    if (event.code === 'Space') {
+      event.preventDefault();
+      this.toggle();
     }
   }
 
-  private pickNext() {
-    const prev = this.current();
-    this.activeRed.set(prev);
-
-    let next = prev;
-    while (next === prev) {
-      next = Math.floor(Math.random() * 100) + 1;
+  toggle() {
+    if (this.running() && !this.paused()) {
+      this.pause();
+    } else if (this.running() && this.paused()) {
+      this.resume();
+    } else {
+      this.start();
     }
+  }
+
+  private start() {
+    this.running.set(true);
+    this.paused.set(false);
+    this.redCells.set(new Set());
+    this.pickNext();
+    this.timer = setInterval(() => this.pickNext(), 5000);
+  }
+
+  private pause() {
+    if (this.timer !== null) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
+    this.paused.set(true);
+    this.activeGreen.set(0);
+    window.speechSynthesis?.cancel();
+  }
+
+  private resume() {
+    this.paused.set(false);
+    this.pickNext();
+    this.timer = setInterval(() => this.pickNext(), 5000);
+  }
+
+  private pickNext() {
+    const red = new Set(this.redCells());
+
+    let next = 0;
+    do {
+      next = Math.floor(Math.random() * 100) + 1;
+    } while (red.has(next) && red.size < 100);
 
     this.activeGreen.set(next);
     this.current.set(next);
+    red.add(next);
+    this.redCells.set(red);
     this.speak(next);
   }
 
@@ -163,20 +199,9 @@ export class App implements OnInit, OnDestroy {
     synth.speak(utter);
   }
 
-  private stop() {
-    if (this.timer !== null) {
-      clearInterval(this.timer);
-      this.timer = null;
-    }
-    this.running.set(false);
-    this.activeGreen.set(0);
-    this.activeRed.set(0);
-    this.current.set(0);
-    window.speechSynthesis?.cancel();
-  }
-
   ngOnDestroy() {
-    this.stop();
+    if (this.timer !== null) clearInterval(this.timer);
+    window.speechSynthesis?.cancel();
   }
 }
 
