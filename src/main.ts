@@ -72,8 +72,6 @@ type Cell = { n: number; marked: boolean };
             </div>
           }
         </div>
-
-        <button class="start-btn" (click)="closeTicket()">Back to game</button>
       }
     </div>
   `,
