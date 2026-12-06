@@ -381,7 +381,7 @@ export class App implements OnInit, OnDestroy {
   private resume() {
     this.paused.set(false);
     this.pickNext();
-    this.timer = setInterval(() => this.pickNext(), 5000);
+    this.timer = setInterval(() => this.pickNext(), 8000);
   }
 
   private pickNext() {
@@ -412,7 +412,7 @@ export class App implements OnInit, OnDestroy {
       d.classList.remove("fade-out");
       setTimeout(()=>{
         d.classList.add("fade-out");
-      },2000)
+      },4000)
     }
   }
 
