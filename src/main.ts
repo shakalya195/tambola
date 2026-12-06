@@ -365,7 +365,7 @@ export class App implements OnInit, OnDestroy {
     this.paused.set(false);
     this.redCells.set(new Set());
     this.pickNext();
-    this.timer = setInterval(() => this.pickNext(), 5000);
+    this.timer = setInterval(() => this.pickNext(), 8000);
   }
 
   private pause() {
