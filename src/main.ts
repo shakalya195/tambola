@@ -142,6 +142,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     align-items: center;
     padding: 5rem;
     transition:all 2s;
+    border-radius:5px;
     }
   
     .page {
