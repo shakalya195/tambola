@@ -116,6 +116,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
 <h2>Full House</h2>
 <div class="ticket"><div class="ticket-row"><div class="box ticket-blank"></div><button class="box ticket-cell red"> 11 </button><button class="box ticket-cell red"> 26 </button><button class="box ticket-cell red"> 37 </button><button class="box ticket-cell red"> 40 </button><div class="box ticket-blank"></div><div class="box ticket-blank"></div><div class="box ticket-blank"></div><button class="box ticket-cell red"> 86 </button></div><div class="ticket-row"><button class="box ticket-cell red"> 8 </button><button class="box ticket-cell red"> 18 </button><div class="box ticket-blank"></div><div class="box ticket-blank"></div><button class="box ticket-cell red"> 43 </button><button class="box ticket-cell red"> 52 </button><div class="box ticket-blank"></div><button class="box ticket-cell red"> 70 </button><div class="box ticket-blank"></div></div><div class="ticket-row"><div class="box ticket-blank"></div><button class="box ticket-cell red"> 16 </button><div class="box ticket-blank"></div><button class="box ticket-cell red"> 31 </button><button class="box ticket-cell red"> 41 </button><button class="box ticket-cell red"> 50 </button><button class="box ticket-cell red"> 69 </button><div class="box ticket-blank"></div><div class="box ticket-blank"></div></div></div>
 
+<button class="back-btn" (click)="goHome()">Back to home</button>
 
       }
     </div>
