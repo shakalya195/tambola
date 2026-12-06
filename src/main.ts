@@ -2,7 +2,7 @@ import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/cor
 import { bootstrapApplication } from '@angular/platform-browser';
 
 type Cell = { n: number; marked: boolean };
-type View = 'home' | 'game' | 'ticket';
+type View = 'home' | 'game' | 'ticket' | 'rules';
 
 @Component({
   selector: 'app-root',
