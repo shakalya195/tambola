@@ -57,7 +57,9 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
         </button>
 
         <div class="grid">
-        <div id="full-flash">{{current()}}</div>
+          @if(showFullFlash){
+            <div id="full-flash">{{current()}}</div>
+          }
           @for (cell of cells; track cell.n) {
             <div
               class="box"
@@ -302,6 +304,7 @@ export class App implements OnInit, OnDestroy {
   private timer: ReturnType<typeof setInterval> | null = null;
   private cooldownTimer: ReturnType<typeof setInterval> | null = null;
   private cooldownUntil = 0;
+  showFullFlash = false;
 
   ngOnInit() {
     window.speechSynthesis?.getVoices();
