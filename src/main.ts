@@ -130,6 +130,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
       cursor:pointer;
     }
     .full-flash{
+    position:absolute;
     width: 100%;
     height: 100%;
     max-width: 720px;
