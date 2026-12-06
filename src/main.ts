@@ -57,6 +57,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
         </button>
 
         <div class="grid">
+        <div class="full-flash">{{current()}}</div>
           @for (cell of cells; track cell.n) {
             <div
               class="box"
@@ -127,6 +128,10 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
 
     .cursor-pointer{
       cursor:pointer;
+    }
+    .full-flash{
+    width:100%;
+    height:100%;
     }
     .page {
       min-height: 100vh;
