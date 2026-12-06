@@ -405,7 +405,7 @@ export class App implements OnInit, OnDestroy {
     if(d){
       d.classList.remove("fade-out");
       setTimeout(()=>{
-        d.classList.add("full-flash");
+        d.classList.add("fade-out");
       },2000)
     }
   }
