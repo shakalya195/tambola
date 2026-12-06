@@ -57,7 +57,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
         </button>
 
         <div class="grid">
-        <div class="full-flash">{{current()}}</div>
+        <div id="full-flash">{{current()}}</div>
           @for (cell of cells; track cell.n) {
             <div
               class="box"
@@ -129,7 +129,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     .cursor-pointer{
       cursor:pointer;
     }
-    .full-flash{
+    #full-flash{
     position:absolute;
     height: 100%;
     width:100%;
@@ -145,7 +145,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     border-radius:5px;
     opcaity:1;
     }
-  .full-flash.fade-out{
+  #full-flash.fade-out{
     opacity:0;
   }
     .page {
@@ -401,6 +401,11 @@ export class App implements OnInit, OnDestroy {
     utter.rate = 1;
     utter.pitch = 1;
     synth.speak(utter);
+    const d = document.getElementById('full-flash');
+    d.removeClass("fade-out");
+    setTimeout(()=>{
+      d.addClass("full-flash");
+    },2000)
   }
 
   private startCooldown() {
