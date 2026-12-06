@@ -11,7 +11,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
       @if (view() === 'home') {
         <header class="home-header">
           <h1>Tambola</h1>
-          <p (click)="openRules()">Game Rules</p>
+          <p (click)="openRules()" class="cursor-pointer">Game Rules</p>
           <p class="status">Choose an option to get started</p>
         </header>
 
@@ -125,6 +125,9 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     * { box-sizing: border-box; }
     body { margin: 0; }
 
+    .cursor-pointer{
+      cursor:pointer;
+    }
     .page {
       min-height: 100vh;
       display: flex;
