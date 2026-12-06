@@ -8,7 +8,7 @@ type Cell = { n: number; marked: boolean };
   template: `
     <div class="page">
       <header>
-        <h1>Number Flash</h1>
+        <h1>Tambola Grid</h1>
         <p class="status">
           @if (view() === 'ticket') {
             Tap a number to mark or unmark it
