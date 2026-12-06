@@ -403,9 +403,9 @@ export class App implements OnInit, OnDestroy {
     synth.speak(utter);
     const d = document.getElementById('full-flash');
     if(d){
-      d.removeClass("fade-out");
+      d.classList.removeClass("fade-out");
       setTimeout(()=>{
-        d.addClass("full-flash");
+        d.classList.addClass("full-flash");
       },2000)
     }
   }
