@@ -132,7 +132,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     .full-flash{
     position:absolute;
     height: 100%;
-    height:100%;
+    width:100%;
     max-width: 720px;
     max-height: 720px;
     text-align: center;
