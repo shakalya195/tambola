@@ -140,6 +140,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     background: #ff0000;
     align-items: center;
     padding: 5rem;
+    transition:all 2s;
     }
     .page {
       min-height: 100vh;
