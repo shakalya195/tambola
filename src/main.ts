@@ -1,5 +1,6 @@
 import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
 
 type Cell = { n: number; marked: boolean };
 type View = 'home' | 'game' | 'ticket' | 'rules';
