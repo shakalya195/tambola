@@ -138,12 +138,16 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     text-align: center;
     z-index: 1;
     font-size: 25rem;
+    background: #ff0000;
     align-items: center;
     padding: 5rem;
     transition:all 2s;
     border-radius:5px;
+    opcaity:1;
     }
-  
+  .full-flash.fade-out{
+    opacity:0;
+  }
     .page {
       min-height: 100vh;
       display: flex;
