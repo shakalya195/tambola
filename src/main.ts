@@ -130,8 +130,14 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
       cursor:pointer;
     }
     .full-flash{
-    width:100%;
-    height:100%;
+    width: 100%;
+    height: 100%;
+    max-width: 720px;
+    max-height: 720px;
+    text-align: center;
+    z-index: 1;
+    font-size: 25rem;
+    background: red;
     }
     .page {
       min-height: 100vh;
