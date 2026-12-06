@@ -138,7 +138,6 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     text-align: center;
     z-index: 1;
     font-size: 25rem;
-    background: #ff0000;
     align-items: center;
     padding: 5rem;
     transition:all 2s;
