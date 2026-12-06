@@ -402,10 +402,12 @@ export class App implements OnInit, OnDestroy {
     utter.pitch = 1;
     synth.speak(utter);
     const d = document.getElementById('full-flash');
-    d.removeClass("fade-out");
-    setTimeout(()=>{
-      d.addClass("full-flash");
-    },2000)
+    if(d){
+      d.removeClass("fade-out");
+      setTimeout(()=>{
+        d.addClass("full-flash");
+      },2000)
+    }
   }
 
   private startCooldown() {
