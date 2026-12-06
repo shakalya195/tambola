@@ -7,6 +7,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
 
 @Component({
   selector: 'app-root',
+  imports: [FormsModule],
   template: `
     <div class="page">
       @if (view() === 'home') {
