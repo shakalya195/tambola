@@ -142,6 +142,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
     padding: 5rem;
     transition:all 2s;
     }
+  
     .page {
       min-height: 100vh;
       display: flex;
