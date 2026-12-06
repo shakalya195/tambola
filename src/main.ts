@@ -52,11 +52,11 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
           </p>
         </header>
         <div>
-        <button class="start-btn" (click)="toggle()">
-          {{ running() ? (paused() ? 'Resume' : 'Pause') : 'Start' }}
-        </button>
-        <input [(ngModel)]="showFullFlash" type="checkbox"/>
-        <div>
+          <button class="start-btn" (click)="toggle()">
+            {{ running() ? (paused() ? 'Resume' : 'Pause') : 'Start' }}
+          </button>
+          <input [(ngModel)]="showFullFlash" type="checkbox"/>
+        </div>
         <div class="grid">
           @if(showFullFlash){
             <div id="full-flash">{{current()}}</div>
