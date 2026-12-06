@@ -11,6 +11,7 @@ type View = 'home' | 'game' | 'ticket' | 'rules';
       @if (view() === 'home') {
         <header class="home-header">
           <h1>Tambola</h1>
+          <p (click)="openRules()">Game Rules</p>
           <p class="status">Choose an option to get started</p>
         </header>
 
@@ -290,6 +291,10 @@ export class App implements OnInit, OnDestroy {
     }
   }
 
+  openRules(){
+    this.view.set('rules');
+  }
+  
   openGame() {
     this.view.set('game');
   }
