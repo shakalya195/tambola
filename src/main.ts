@@ -2,27 +2,55 @@ import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/cor
 import { bootstrapApplication } from '@angular/platform-browser';
 
 type Cell = { n: number; marked: boolean };
+type View = 'home' | 'game' | 'ticket';
 
 @Component({
   selector: 'app-root',
   template: `
     <div class="page">
-      <header>
-        <h1>Tambola Grid</h1>
-        <p class="status">
-          @if (view() === 'ticket') {
-            Tap a number to mark or unmark it
-          } @else if (current() === 0) {
-            Press start or hit space to begin
-          } @else if (paused()) {
-            Paused on number <strong>{{ current() }}</strong>
-          } @else {
-            Number <strong>{{ current() }}</strong> is up
-          }
-        </p>
-      </header>
+      @if (view() === 'home') {
+        <header class="home-header">
+          <h1>Tambola</h1>
+          <p class="status">Choose an option to get started</p>
+        </header>
+
+        <div class="home-actions">
+          <button class="home-btn grid-btn" (click)="openGame()">
+            <span class="home-btn-title">Generate Tambola Grid</span>
+            <span class="home-btn-sub">Play the 1–100 number caller</span>
+          </button>
+
+          <button
+            class="home-btn ticket-btn"
+            (click)="openTicketFromHome()"
+            [disabled]="cooldownLeft() > 0"
+          >
+            <span class="home-btn-title">
+              @if (cooldownLeft() > 0) {
+                New ticket in {{ cooldownLeft() }}s
+              } @else {
+                Generate Player Ticket
+              }
+            </span>
+            <span class="home-btn-sub">Get your 15-number ticket to play along</span>
+          </button>
+        </div>
+      }
 
       @if (view() === 'game') {
+        <header>
+          <h1>Number Flash</h1>
+          <p class="status">
+            @if (current() === 0) {
+              Press start or hit space to begin
+            } @else if (paused()) {
+              Paused on number <strong>{{ current() }}</strong>
+            } @else {
+              Number <strong>{{ current() }}</strong> is up
+            }
+          </p>
+        </header>
+
         <button class="start-btn" (click)="toggle()">
           {{ running() ? (paused() ? 'Resume' : 'Pause') : 'Start' }}
         </button>
@@ -39,20 +67,15 @@ type Cell = { n: number; marked: boolean };
           }
         </div>
 
-        @if (!running()) {
-          <button
-            class="ticket-btn"
-            (click)="generateTicket()"
-            [disabled]="cooldownLeft() > 0"
-          >
-            @if (cooldownLeft() > 0) {
-              New ticket in {{ cooldownLeft() }}s
-            } @else {
-              Generate Tambola Ticket
-            }
-          </button>
-        }
-      } @else {
+        <button class="back-btn" (click)="goHome()">Back to home</button>
+      }
+
+      @if (view() === 'ticket') {
+        <header>
+          <h1>Your Ticket</h1>
+          <p class="status">Tap a number to mark or unmark it</p>
+        </header>
+
         <div class="ticket">
           @for (row of ticket(); track $index) {
             <div class="ticket-row">
@@ -72,6 +95,8 @@ type Cell = { n: number; marked: boolean };
             </div>
           }
         </div>
+
+        <button class="back-btn" (click)="goHome()">Back to home</button>
       }
     </div>
   `,
@@ -103,7 +128,43 @@ type Cell = { n: number; marked: boolean };
     .status { margin: 0; color: #9aa0a6; font-size: 15px; }
     .status strong { color: #34a853; font-size: 18px; }
 
-    .start-btn, .ticket-btn {
+    .home-header { margin-top: 12vh; }
+
+    .home-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 380px;
+      margin-top: 24px;
+    }
+
+    .home-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px 24px;
+      text-align: left;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .home-btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .home-btn:active:not(:disabled) { transform: scale(0.98); }
+    .home-btn:disabled { background: #3a3f45; color: #9aa0a6; cursor: not-allowed; }
+
+    .grid-btn { background: #1a73e8; }
+    .grid-btn:hover:not(:disabled) { background: #1765cc; }
+    .ticket-btn { background: #188038; }
+    .ticket-btn:hover:not(:disabled) { background: #146c2e; }
+
+    .home-btn-title { font-size: 17px; font-weight: 600; }
+    .home-btn-sub { font-size: 13px; opacity: 0.85; }
+
+    .start-btn, .back-btn {
       padding: 10px 36px;
       font-size: 16px;
       font-weight: 600;
@@ -115,11 +176,10 @@ type Cell = { n: number; marked: boolean };
       transition: background 0.2s, transform 0.1s;
     }
 
-    .ticket-btn { background: #188038; }
+    .back-btn { background: #3a3f45; }
     .start-btn:hover { background: #1765cc; }
-    .ticket-btn:hover:not(:disabled) { background: #146c2e; }
-    .start-btn:active, .ticket-btn:active:not(:disabled) { transform: scale(0.97); }
-    .ticket-btn:disabled { background: #3a3f45; color: #9aa0a6; cursor: not-allowed; }
+    .back-btn:hover { background: #4a5058; }
+    .start-btn:active, .back-btn:active { transform: scale(0.97); }
 
     .grid {
       display: grid;
@@ -191,7 +251,7 @@ export class App implements OnInit, OnDestroy {
   readonly current = signal(0);
   readonly running = signal(false);
   readonly paused = signal(false);
-  readonly view = signal<'game' | 'ticket'>('game');
+  readonly view = signal<View>('home');
   readonly ticket = signal<(Cell | null)[][]>([]);
   readonly cooldownLeft = signal(0);
 
@@ -209,6 +269,31 @@ export class App implements OnInit, OnDestroy {
       event.preventDefault();
       this.toggle();
     }
+  }
+
+  openGame() {
+    this.view.set('game');
+  }
+
+  goHome() {
+    if (this.timer !== null) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
+    this.running.set(false);
+    this.paused.set(false);
+    this.activeGreen.set(0);
+    this.current.set(0);
+    this.redCells.set(new Set());
+    window.speechSynthesis?.cancel();
+    this.view.set('home');
+  }
+
+  openTicketFromHome() {
+    if (this.cooldownLeft() > 0) return;
+    this.ticket.set(this.buildTicket());
+    this.startCooldown();
+    this.view.set('ticket');
   }
 
   toggle() {
@@ -270,14 +355,10 @@ export class App implements OnInit, OnDestroy {
     synth.speak(utter);
   }
 
-  generateTicket() {
-    if (this.cooldownLeft() > 0) return;
-    if (this.running() && !this.paused()) this.pause();
-    this.ticket.set(this.buildTicket());
-    this.view.set('ticket');
-
+  private startCooldown() {
     this.cooldownUntil = Date.now() + 5 * 60 * 1000;
     this.cooldownLeft.set(300);
+    this.clearCooldownTimer();
     this.cooldownTimer = setInterval(() => {
       const left = Math.max(0, Math.ceil((this.cooldownUntil - Date.now()) / 1000));
       this.cooldownLeft.set(left);
@@ -289,10 +370,6 @@ export class App implements OnInit, OnDestroy {
     this.ticket.update(rows =>
       rows.map(row => row.map(c => (c === cell ? { ...c, marked: !c.marked } : c)))
     );
-  }
-
-  closeTicket() {
-    this.view.set('game');
   }
 
   private buildTicket(): (Cell | null)[][] {
@@ -312,7 +389,7 @@ export class App implements OnInit, OnDestroy {
       const rowSlots: number[][] = [[], [], []];
       const rowsByCol: number[][] = columns.map((col, c) => {
         const idx = [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, col.length);
-        idx.forEach((row, i) => {
+        idx.forEach(row => {
           rowSlots[row].push(c);
         });
         return idx;
